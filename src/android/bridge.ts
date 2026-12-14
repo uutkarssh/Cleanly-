@@ -9,7 +9,12 @@ import type {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const native = registerPlugin<any>('Cleanly');
 
-export const isAndroidApp = Capacitor.isNativePlatform();
+// A QA-only override: ?android=1 in a plain browser forces the mobile shell
+// (tabbar + More sheet) with mock data, so the layout can be screenshot-tested
+// without a device. It never routes native calls: the demo mock stays in place.
+const forced = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('android') === '1';
+
+export const isAndroidApp = Capacitor.isNativePlatform() || forced;
 
 /** Capacitor results are objects; arrays arrive wrapped as { value: [...] }. */
 async function invoke<T>(method: string, args?: Record<string, unknown>): Promise<T> {
@@ -34,7 +39,9 @@ export interface AndroidExtras {
   openStorageSettings(): Promise<void>;
 }
 
-export const androidExtras: AndroidExtras | null = isAndroidApp
+// In forced (QA) mode there is no native side: extras stay null and the mobile
+// shell still renders; the demo mock answers every CleanlyApi call.
+export const androidExtras: AndroidExtras | null = Capacitor.isNativePlatform()
   ? {
       listTrash: () => invoke('listTrash'),
       restoreFromTrash: (id) => invoke('restoreFromTrash', { id }),
