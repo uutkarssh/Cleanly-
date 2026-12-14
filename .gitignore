@@ -6,3 +6,12 @@ Thumbs.db
 .claude/
 dist-electron/
 release/
+# Android / Capacitor
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+android/app/src/main/assets/public/
+android/.idea/
+android/captures/

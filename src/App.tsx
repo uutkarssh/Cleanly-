@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { Flow } from './components/Flow';
 import { Icon, IconSprite } from './components/Icon';
+import { MobileNav } from './components/MobileNav';
 import { Sidebar } from './components/Sidebar';
 import { Titlebar } from './components/Titlebar';
 import Apps from './screens/Apps';
@@ -15,6 +16,7 @@ import SmartScan from './screens/SmartScan';
 import SpaceMap from './screens/SpaceMap';
 import Speed from './screens/Speed';
 import Support from './screens/Support';
+import Trash from './screens/Trash';
 import { StoreProvider, useStore, type Screen } from './state';
 
 const SCREENS: Record<Screen, ComponentType> = {
@@ -30,6 +32,7 @@ const SCREENS: Record<Screen, ComponentType> = {
   support: Support,
   feedback: Feedback,
   settings: Settings,
+  trash: Trash,
 };
 
 /** "Backlight Glow": light pooling behind the window in the dark theme. CSS transform/opacity only; static under reduced motion. */
@@ -69,6 +72,7 @@ function Shell() {
       )}
       {bg === 'grain' && <div className="bg-layer bg-grain" />}
       <Titlebar />
+      <MobileNav />
       <div className="body">
         <Sidebar />
         <main className="main" key={screen}>

@@ -1,0 +1,107 @@
+/* =========================================================================
+   Android / small-screen adaptation. Same colours, fonts, icons and motion —
+   only the layout adapts. One z-index scale: tabbar 30, sheet backdrop 40,
+   sheet 41 (toasts stay 50). Touch targets >= 48dp, safe areas respected.
+   ========================================================================= */
+
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: none; align-items: stretch;
+  padding: 6px max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  border-radius: 22px 22px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 -1px 0 rgba(15, 18, 24, 0.04), 0 -12px 40px rgba(15, 18, 24, 0.1), inset 0 1px 1px #fff;
+}
+.tab { flex: 1; min-height: 52px; border: 0; background: transparent; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11.5px; font-weight: 550; color: var(--ink-3); cursor: pointer; padding: 4px 2px; }
+.tab .ic { width: 22px; height: 22px; }
+.tab.on { color: var(--ink); font-weight: 600; }
+.tab.on .ic { color: var(--blue); }
+
+/* ---------- More sheet ---------- */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 40; background: var(--scrim); animation: sheet-fade 0.25s var(--ease) both; touch-action: none; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-height: min(72dvh, 560px);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0; background: var(--surface); border-top: 1px solid var(--line);
+  box-shadow: 0 -20px 60px rgba(15, 18, 24, 0.22); animation: sheet-up 0.32s var(--ease) both;
+}
+.sheet-grip { width: 40px; height: 4px; border-radius: 2px; margin: 4px auto 10px; background: var(--track); }
+.sheet-item { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 14px; padding: 8px 12px; border: 0; border-radius: 16px; background: transparent; font-size: 15px; font-weight: 550; color: var(--ink-2); cursor: pointer; text-align: left; }
+.sheet-item .ic { width: 20px; height: 20px; color: var(--ink-3); }
+.sheet-item.on, .sheet-item:active { background: var(--surface-2); color: var(--ink); }
+.sheet-item.on .ic { color: var(--blue); }
+.sheet-item span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(16%); opacity: 0.6; } to { transform: none; opacity: 1; } }
+
+:root[data-theme='dark'] .tabbar {
+  border-top-color: rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(46, 46, 51, 0.92) 0%, rgba(36, 36, 40, 0.92) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 -1px 2px rgba(0, 0, 0, 0.45), 0 -12px 40px rgba(0, 0, 0, 0.5);
+}
+:root[data-theme='dark'] .tab.on .ic { color: #b3bbff; }
+:root[data-theme='dark'] .sheet { background: var(--surface); border-top-color: var(--line); box-shadow: inset 0 1px 0 var(--hair), 0 -1px 2px rgba(0, 0, 0, 0.45), 0 -20px 60px rgba(0, 0, 0, 0.55); }
+:root[data-theme='dark'] .sheet-item.on, :root[data-theme='dark'] .sheet-item:active { background: var(--raised); }
+
+/* ---------- phone layout (<= 767px): sidebar becomes the tab bar ---------- */
+@media (max-width: 767px) {
+  .app { height: 100dvh; }
+  .titlebar { display: none; }
+  .nav { display: none; }
+  .tabbar { display: flex; }
+  .body { flex-direction: column; }
+  .main { flex: 1; min-width: 0; padding: 8px max(10px, env(safe-area-inset-right)) calc(88px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); overflow-x: hidden; }
+  .screen { gap: 14px; }
+  .screen-head { flex-wrap: wrap; align-items: flex-start; }
+  .screen-head h1 { font-size: 22px; }
+  .screen-head p { font-size: 13px; }
+
+  .btn { min-height: 48px; }
+  .btn.small { min-height: 44px; }
+  .toggle { width: 52px; height: 32px; }
+  .icon-btn { width: 44px; height: 44px; }
+
+  .home-top { flex-direction: column; min-height: 0; }
+  .home .hero { padding: 22px 20px; }
+  .home .big { font-size: clamp(44px, 14vw, 72px); }
+  .home .actions { flex-wrap: wrap; gap: 14px; }
+  .home .map { width: auto; height: 340px; flex: none; }
+  .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0; }
+  .lc-num strong { font-size: 32px; }
+
+  .fx-map { grid-template-columns: minmax(0, 1fr); }
+  .fx-stage { height: 380px; }
+  .fx-dock { flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+  .fx-dock .progress { width: 100%; }
+  .fx-side { max-height: none; }
+  .fx-filters { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+
+  .sy-top, .sy-settings { grid-template-columns: minmax(0, 1fr); }
+  .sy-hero-in { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 24px 20px; text-align: center; }
+  .sy-hero-text { align-items: center; }
+  .sy-toolbar { gap: 8px; }
+  .sy-search { min-width: 140px; }
+  .sy-meta, .sy-act { min-width: 0; }
+  .row { flex-wrap: wrap; row-gap: 6px; }
+  .row .size { min-width: 0; }
+  .fx-meta { flex-basis: 100%; }
+
+  .toast-wrap { bottom: calc(92px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 400px) {
+  .home-cards { grid-template-columns: minmax(0, 1fr); }
+  .home .map { height: 300px; }
+}
+
+@media (max-width: 767px) and (orientation: landscape) and (max-height: 500px) {
+  .tab { min-height: 44px; }
+  .tab .ic { width: 18px; height: 18px; }
+  .main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .fx-stage { height: 260px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .sheet-backdrop { animation: none; }
+}

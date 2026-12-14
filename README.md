@@ -1,5 +1,8 @@
 # Cleanly
 
+> Android port (v0.1.0, pre-release): this fork adds a Capacitor + Kotlin Android build.
+> See `ANDROID_PLAN.md` for the screen/feature/permission mapping.
+
 **Your computer, lighter.** A free, beautiful and honest disk cleaner for **Windows** and **macOS**.
 
 Cleanly finds caches, temp files and forgotten downloads, shows where your space went, and clears it safely — no subscription, no ads, no scare tactics.

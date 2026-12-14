@@ -15,7 +15,7 @@ import { sum } from './lib/format';
 export type Screen =
   | 'scan' | 'cleanup' | 'protection' | 'speed' | 'apps'
   | 'spaces' | 'large' | 'dupes' | 'assistant'
-  | 'support' | 'feedback' | 'settings';
+  | 'support' | 'feedback' | 'settings' | 'trash';
 
 export interface Toast {
   id: number;
